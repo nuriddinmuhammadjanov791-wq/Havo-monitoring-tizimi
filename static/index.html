@@ -43,7 +43,13 @@ button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .lab{display:flex;gap:3px;font-size:10px;color:var(--mu)}.lab span{flex:1;text-align:center}
 .aibox{white-space:pre-line;font-size:14px}.aibox b{color:var(--navy)}
 .tag{font-size:11px;font-weight:700;padding:1px 6px;background:var(--blue);color:#fff;border-radius:2px}
-.hide{display:none}.rk{cursor:pointer;padding:6px 0;border-bottom:1px solid var(--bd)}.rr{display:flex;justify-content:space-between;font-size:14px}.rb{height:6px;background:var(--bd);border-radius:3px;margin-top:3px}.rb i{display:block;height:100%;border-radius:3px}
+.hide{display:none}.page.hide{display:none}.cv{position:relative;height:280px}.ctl{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}.ctl label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+select{font:inherit;padding:5px 8px;border:1px solid var(--bd);border-radius:3px;background:#fff;color:var(--tx);min-width:220px}
+.g2{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:960px){.g2{grid-template-columns:1fr 1fr}}
+.tb td,.tb th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--bd);font-size:13.5px}.tb td:last-child{text-align:left;font-weight:400}.tb th{color:var(--navy);font-weight:600}.tb tr.clk{cursor:pointer}.tb tr.clk:hover{background:#f3f6fa}
+.hm{border-collapse:collapse;font-size:11px;min-width:640px}.hm td{width:24px;height:22px;border:1px solid #fff;padding:0}.hm th{padding:2px 4px;font-weight:400;color:var(--mu);border:0;text-align:center}
+.seg{display:flex;height:22px;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}.seg i{display:block;height:100%}
+.mk.gz{border-color:#2f7d1f;font-size:15px}.rk{cursor:pointer;padding:6px 0;border-bottom:1px solid var(--bd)}.rr{display:flex;justify-content:space-between;font-size:14px}.rb{height:6px;background:var(--bd);border-radius:3px;margin-top:3px}.rb i{display:block;height:100%;border-radius:3px}
 footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;text-align:center}
 .err{padding:30px;text-align:center;color:var(--mu)}
 </style></head><body>
@@ -51,9 +57,9 @@ footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;tex
 <header><div class="hd"><img src="/static/logo.jpg" alt="Logo">
 <div><h1>Toshkent shahri havo sifati monitoringi</h1><small>Atrof-muhit holatini real vaqtda kuzatish axborot tizimi</small></div>
 <span class="sp"></span><span class="demo hide" id="demo">DEMO MAʼLUMOT</span></div>
-<nav><div><a class="on" href="#">Bosh sahifa</a><a href="#">Stansiyalar</a><a href="#">Tahlillar</a><a href="#">Hududlar</a><a href="#">Maʼlumot</a></div></nav></header>
-<div class="crumb">Bosh sahifa › Havo sifati monitoringi › <b>Toshkent shahri</b> · <span id="upd">—</span></div>
-<main>
+<nav><div><a data-p="home" href="#home">Bosh sahifa</a><a data-p="stations" href="#stations">Stansiyalar</a><a data-p="analytics" href="#analytics">Tahlillar</a><a data-p="regions" href="#regions">Hududlar</a><a data-p="summary" href="#summary">Umumiy xulosa</a><a data-p="info" href="#info">Maʼlumot</a></div></nav></header>
+<div class="crumb">Bosh sahifa › Havo sifati monitoringi › <b id="crumbT">Bosh sahifa</b> · <span id="upd">—</span></div>
+<main id="p-home" class="page">
 <div class="top">
 <section class="card"><h2>Toshkent shahri xaritasi <span class="sub">(stansiyani bosing)</span></h2><div id="map"></div>
 <div class="legend"><span><i class="dot" style="background:var(--c0)"></i>Yaxshi</span><span><i class="dot" style="background:var(--c1)"></i>Oʻrtacha</span><span><i class="dot" style="background:var(--c2)"></i>Nosogʻlom</span><span><i class="dot" style="background:var(--c3)"></i>Juda nosogʻlom</span><span><i class="dot" style="background:var(--c4)"></i>Xavfli</span><span><i class="dot" style="background:#888"></i>Oflayn</span></div>
@@ -67,13 +73,48 @@ footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;tex
 
 <section class="card"><h2>Eng ifloslangan hududlar (statistika)</h2><div class="tabs" id="pt"></div><div id="top3"></div><div class="sub" id="pn"></div></section>
 </div></main>
+<main id="p-stations" class="page hide">
+<section class="card"><h2>Stansiyalar roʻyxati</h2><div class="tabs" id="stT"></div><div class="wide"><table class="tb" id="stTbl"></table></div><div class="sub">Qatorni bossangiz, stansiya grafigi chiqadi.</div></section>
+<section class="card hide" id="stD"><h2 id="stDT"></h2><div class="tabs" id="stR"></div><div class="tabs" id="stM"></div><div class="cv"><canvas id="stCv"></canvas></div><div class="sub" id="stN"></div><p><button id="stMap">Xaritada koʻrsatish</button></p></section></main>
+
+<main id="p-regions" class="page hide">
+<section class="card"><h2>Hududlarni taqqoslash</h2><div class="tabs" id="rgT"></div><div class="kp" id="rgK"></div><div class="cv" style="height:400px"><canvas id="rgCv"></canvas></div></section>
+<section class="card"><h2>Hududlar jadvali</h2><div class="wide"><table class="tb" id="rgTbl"></table></div><div class="sub">Qatorni bossangiz, shu hudud boʻyicha “Umumiy xulosa” ochiladi. JSST dan × — PM2.5 ning 24 soatlik yoʻriqnoma qiymatidan (15 µg/m³) necha marta yuqoriligi.</div></section></main>
+
+<main id="p-analytics" class="page hide">
+<section class="card"><h2>Tahlillar</h2><div class="ctl"><label>Hudud<select id="anS"></select></label><label>Parametr<select id="anP"></select></label></div><div class="tabs" id="anT"></div><div class="kp" id="anK"></div></section>
+<section class="card"><h2 id="anH">Dinamika</h2><div class="cv"><canvas id="anC1"></canvas></div></section>
+<div class="g2"><section class="card"><h2>Sutka soatlari boʻyicha oʻrtacha</h2><div class="cv"><canvas id="anC2"></canvas></div></section>
+<section class="card"><h2>Hafta kunlari boʻyicha oʻrtacha</h2><div class="cv"><canvas id="anC3"></canvas></div></section></div>
+<div class="g2"><section class="card"><h2>Qiymatlar taqsimoti (oʻlchovlar soni)</h2><div class="cv"><canvas id="anC4"></canvas></div></section>
+<section class="card"><h2>Statistik koʻrsatkichlar</h2><table class="tb" id="anTb"></table></section></div>
+<section class="card"><h2>Issiqlik jadvali: hafta kuni × soat</h2><div class="wide" id="anHm"></div></section></main>
+
+<main id="p-summary" class="page hide">
+<section class="card"><h2>Umumiy xulosa</h2><div class="ctl"><label>Hudud<select id="smS"></select></label></div><div class="tabs" id="smT"></div><div class="kp" id="smK"></div></section>
+<div class="g2"><section class="card"><h2>Zararli moddalar taʼsiri ulushi</h2><div class="cv"><canvas id="smC1"></canvas></div><div class="sub" id="smDom"></div></section>
+<section class="card"><h2>PM2.5 dinamikasi</h2><div class="cv"><canvas id="smC2"></canvas></div></section></div>
+<section class="card"><h2>Kunlar boʻyicha havo sifati</h2><div id="smCat"></div></section>
+<section class="card wide"><h2>Standartlar bilan solishtirish (JSST 2021)</h2><table class="tb" id="smTb"></table><div class="sub">Taʼsir ulushi = moddaning me'yordan oshish koeffitsiyenti / barcha koeffitsiyentlar yigʻindisi.</div></section>
+<section class="card"><h2>AI umumiy xulosa</h2><div class="aibox" id="smAI"></div></section></main>
+
+<main id="p-info" class="page hide">
+<section class="card"><h2>Standartlar va metodika</h2>
+<p><b>Qaysi me'yorlar ishlatiladi.</b> Zararli moddalar JSST (WHO) 2021-yilgi havo sifati yoʻriqnomasi bilan solishtiriladi (24 soatlik oʻrtacha):</p>
+<table class="tb"><tr><th>Modda</th><th>24 soatlik</th><th>Yillik</th></tr><tr><td>PM2.5</td><td>15 µg/m³</td><td>5 µg/m³</td></tr><tr><td>PM10</td><td>45 µg/m³</td><td>15 µg/m³</td></tr><tr><td>NO₂</td><td>25 µg/m³</td><td>10 µg/m³</td></tr><tr><td>SO₂</td><td>40 µg/m³</td><td>—</td></tr><tr><td>CO</td><td>4 mg/m³</td><td>—</td></tr></table>
+<p style="margin-top:14px"><b>Holat shkalasi (PM2.5, µg/m³).</b> Yaxshi: 0–15 (JSST 24 soatlik yoʻriqnomasi); Oʻrtacha: 15,1–35,4; Nosogʻlom (sezgir guruhlar uchun): 35,5–55,4; Juda nosogʻlom: 55,5–150,4; Xavfli: 150,5 dan yuqori. Yuqori chegaralar AQSh EPA AQI toifalariga mos.</p>
+<p><b>Taʼsir ulushi.</b> Har bir modda uchun oʻrtacha qiymat 24 soatlik yoʻriqnomaga boʻlinadi (me'yordan oshish koeffitsiyenti); ulush — shu koeffitsiyentning barcha moddalar koeffitsiyentlari yigʻindisidagi foizi. Bu — tizim hisobi, tibbiy xulosa emas.</p>
+<p><b>Metodika.</b> Vaqt — Toshkent vaqti (UTC+5). Davrlar: haftalik 7, oylik 30, yillik 365 kun. Kunlik oʻrtacha — kalendar kun boʻyicha. Tendensiya — oldingi teng davr bilan solishtirish. Yashil hududlar (parklar) shahar oʻrtachasiga kiritilmaydi, alohida taqqoslanadi.</p>
+<p><b>Milliy me'yorlar.</b> Oʻzbekiston sanitariya me'yorlari (SanQvaN) qiymatlari qoʻshilishi mumkin; hozircha xalqaro JSST yoʻriqnomasi ishlatiladi.</p>
+<p><b>Maʼlumot.</b> <span class="demo">DEMO MAʼLUMOT</span> belgisi boʻlsa, qiymatlar sinov uchun yaratilgan va haqiqiy oʻlchov emas.</p></section></main>
 <footer>Toshkent shahri havo sifati monitoringi · Maʼlumotlar ESP32 sensor stansiyalaridan olinadi</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const CN=["Yaxshi","Oʻrtacha","Nosogʻlom","Juda nosogʻlom","Xavfli"],CH=["#2e9e5b","#e5b800","#f08a24","#d93a3a","#7b3fa0"];
 const PER={now:"Hozirgi",today:"Bugun","7":"7 kun","30":"30 kun"};
-const lv=v=>v<=15?0:v<=35?1:v<=55?2:v<=150?3:4;
+const lv=v=>v<=15?0:v<=35.4?1:v<=55.4?2:v<=150.4?3:4;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt=ts=>new Date(ts*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 let D=null,sel=null,per="now",map,mk={},last=Date.now(),heat,dist,rend,distL=null,lastHeat=0;
@@ -104,22 +145,23 @@ function initMap(){
  rend=L.canvas({padding:.5});heat=L.layerGroup().addTo(map);dist=L.layerGroup().addTo(map);
  L.control.layers({"Xarita":osm,"Sunʼiy yoʻldosh":sat},{"Issiqlik xaritasi":heat,"Tuman chegaralari":dist}).addTo(map);loadDist();
 }
-function icon(s,i){return L.divIcon({className:"",iconSize:[30,30],html:`<div class="mk ${sel==s.device_id?"sel":""}" style="background:${col(s)}">${i+1}</div>`})}
+function icon(s,i){return L.divIcon({className:"",iconSize:[30,30],html:`<div class="mk ${sel==s.device_id?"sel":""} ${s.zone=="green"?"gz":""}" style="background:${col(s)}">${s.zone=="green"?"🌿":i+1}</div>`})}
 function avg(a,f){const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:0}
 function render(){
  if(!D)return;$("demo").classList.toggle("hide",!D.demo);
- const all=D.stations,on=all.filter(s=>s.online),a=sel?on.filter(s=>s.device_id==sel):on;
+ const all=D.stations,on=all.filter(s=>s.online),a=sel?on.filter(s=>s.device_id==sel):on.filter(s=>s.zone!="green");
  const pm=avg(a,s=>s.value),l=lv(pm),Lt=k=>avg(a,s=>s.latest&&s.latest[k]);
  $("ov").textContent=a.length?CN[l]:"Maʼlumot yoʻq";$("ov").style.background=a.length?CH[l]:"#888";
  const cur=sel&&all.find(s=>s.device_id==sel);
  $("sumT").textContent="Umumiy koʻrsatkichlar — "+(cur?cur.name:"butun Toshkent");
  const r=[["PM2.5",pm.toFixed(1),"µg/m³"],["PM10",Lt("pm10").toFixed(1),"µg/m³"],["PM1",Lt("pm1").toFixed(1),"µg/m³"],["CO",Lt("co").toFixed(2),"mg/m³"],["SO₂",Lt("so2").toFixed(1),"µg/m³"],["NO₂",Lt("no2").toFixed(1),"µg/m³"],["Harorat",Lt("temperature").toFixed(1),"°C"],["Namlik",Lt("humidity").toFixed(0),"%"]];
+ const gz=on.filter(s=>s.zone=="green");if(!sel&&gz.length)r.push(["🌿 Yashil hududlar PM2.5",avg(gz,s=>s.value).toFixed(1),"µg/m³"]);
  $("sum").innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]} <small>${x[2]}</small></td></tr>`).join("");
  $("s1").textContent=all.length;$("s2").textContent=on.length;$("s3").textContent=all.length-on.length;
  $("fault").textContent=all.filter(s=>!s.online).map(s=>s.name+": oxirgi signal "+(s.last_ts?Math.round((D.now-s.last_ts)/60)+" daq. oldin":"yoʻq")).join(" · ");
  const top=[...on].sort((x,y)=>y.value-x.value).slice(0,3);
  const rk=[...on].sort((x,y)=>y.value-x.value),mxv=Math.max(...rk.map(s=>s.value),1);
- $("top3").innerHTML=rk.map((s,i)=>`<div class="rk" data-d="${s.device_id}"><div class="rr"><span>${i+1}. ${s.name}</span><b style="color:${CH[s.level]}">${s.value.toFixed(0)} µg/m³</b></div><div class="rb"><i style="width:${s.value/mxv*100}%;background:${CH[s.level]}"></i></div></div>`).join("");
+ $("top3").innerHTML=rk.map((s,i)=>`<div class="rk" data-d="${s.device_id}"><div class="rr"><span>${i+1}. ${s.zone=="green"?"🌿 ":""}${s.name}</span><b style="color:${CH[s.level]}">${s.value.toFixed(0)} µg/m³</b></div><div class="rb"><i style="width:${s.value/mxv*100}%;background:${CH[s.level]}"></i></div></div>`).join("");
  $("top3").querySelectorAll(".rk").forEach(e=>e.onclick=()=>{if(sel!=e.dataset.d)pick(e.dataset.d)});
  $("pn").textContent="Mezon: PM2.5, "+(per=="now"?"hozirgi qiymat":PER[per]+" oʻrtachasi")+".";
  $("pt").innerHTML=Object.keys(PER).map(p=>`<button class="${p==per?"on":""}" data-p="${p}">${PER[p]}</button>`).join("");
@@ -153,4 +195,99 @@ async function pick(dev){
 initMap();load();loadCity();
 const es=new EventSource("/api/stream");es.onmessage=e=>{if(per=="now"){D=JSON.parse(e.data);last=Date.now();render()}};
 setInterval(()=>{$("upd").textContent="Oxirgi yangilanish "+Math.round((Date.now()-last)/1000)+" soniya oldin"},1000);
+</script>
+<script>
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const needD=async()=>{while(!D)await new Promise(r=>setTimeout(r,100))};
+const WD=["Du","Se","Chor","Pay","Ju","Sha","Yak"],PNAME={pm25:"PM2.5",pm10:"PM10",pm1:"PM1",co:"CO",so2:"SO₂",no2:"NO₂",temperature:"Harorat",humidity:"Namlik",pressure:"Bosim"};
+const POLC={pm25:"#d93a3a",pm10:"#f08a24",no2:"#7b3fa0",so2:"#e5b800",co:"#0b74b0"};
+const CHS={};
+const OPT=x=>Object.assign({responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}}},x||{});
+function tabs(id,obj,cur,cb){const e=$(id);e.innerHTML=Object.keys(obj).map(k=>`<button class="${k==cur?"on":""}" data-k="${k}">${obj[k]}</button>`).join("");e.querySelectorAll("button").forEach(b=>b.onclick=()=>cb(b.dataset.k))}
+const opts=(l,c)=>l.map(o=>`<option value="${o[0]}" ${o[0]==c?"selected":""}>${o[1]}</option>`).join("");
+const scopeList=()=>[["city","Butun shahar (yashil hududlarsiz)"],["green","🌿 Yashil hududlar"]].concat(D.stations.map(s=>[s.device_id,s.name+(s.zone=="green"?" 🌿":" ("+s.district+")")]));
+const kp=a=>a.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+function mkChart(id,cfg){const e=$(id);if(!e)return;if(typeof Chart==="undefined"){e.parentNode.innerHTML='<div class="err">Grafik kutubxonasi yuklanmadi (internetni tekshiring).</div>';return}
+ if(CHS[id])CHS[id].destroy();CHS[id]=new Chart(e,cfg)}
+const catC=v=>CH[lv(v)];
+function aiHtml(a){const t=esc(a.text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/gm,"").replace(/^([A-ZʻʼŌ' ()\-]+(?:\([^)]*\))?:)$/gm,"<b>$1</b>");
+ return t+`<div class="sub" style="margin-top:10px"><span class="tag">${a.source=="ai"?"AI":"STATISTIK QOIDALAR"}</span> Sabablar tasdiqlanmagan taxminlar.${a.note?"<br>Eslatma: AI ishlamadi — "+esc(a.note):""}</div>`}
+const CATN=["Yaxshi","Oʻrtacha","Nosogʻlom","Juda nosogʻlom","Xavfli"];
+
+/* ---------- Stansiyalar ---------- */
+let stF="all",stSel=null,stH=24,stMt="pm";
+async function pgStations(){await needD();
+ tabs("stT",{all:"Hammasi",city:"Shahar",green:"🌿 Yashil hududlar"},stF,k=>{stF=k;pgStations()});
+ const L=D.stations.filter(s=>stF=="all"||(stF=="green")==(s.zone=="green"));
+ $("stTbl").innerHTML="<tr><th>ID</th><th>Nomi</th><th>Tuman</th><th>Holat</th><th>PM2.5</th><th>PM10</th><th>°C</th><th>Namlik</th><th>Batareya</th><th>Firmware</th></tr>"+L.map(s=>{const l=s.latest||{},m=s.last_ts?Math.round((D.now-s.last_ts)/60):null,v=l.pm25;
+  return `<tr class="clk" data-d="${s.device_id}"><td>${s.device_id}</td><td>${s.zone=="green"?"🌿 ":""}${s.name}</td><td>${s.district}</td><td style="color:${s.online?"var(--c0)":"var(--c3)"}">${s.online?"Onlayn":"Oflayn"}${!s.online&&m!=null?" · "+m+" daq. oldin":""}</td><td style="color:${v!=null?catC(v):""}"><b>${v??"—"}</b></td><td>${l.pm10??"—"}</td><td>${l.temperature??"—"}</td><td>${l.humidity!=null?Math.round(l.humidity)+"%":"—"}</td><td>${l.battery!=null?l.battery+"%":"—"}</td><td>${s.firmware||"—"}</td></tr>`}).join("");
+ $("stTbl").querySelectorAll(".clk").forEach(r=>r.onclick=()=>{stSel=r.dataset.d;stLoad()});
+ if(stSel)stLoad()}
+async function stLoad(){
+ const s=D.stations.find(x=>x.device_id==stSel);$("stD").classList.remove("hide");$("stDT").textContent=`${s.name} — grafik (${s.device_id})`;
+ tabs("stR",{1:"1 soat",6:"6 soat",24:"24 soat",168:"7 kun",720:"30 kun"},stH,k=>{stH=+k;stLoad()});
+ tabs("stM",{pm:"PM1 / PM2.5 / PM10",met:"Harorat / namlik / bosim"},stMt,k=>{stMt=k;stLoad()});
+ let rows;try{rows=await J(`/api/stations/${stSel}/series?hours=${stH}`)}catch(e){$("stN").textContent="Maʼlumot olinmadi.";return}
+ const lab=rows.map(r=>stH<=24?new Date(r.ts*1000).toLocaleTimeString("uz-UZ",{timeZone:"Asia/Tashkent",hour:"2-digit",minute:"2-digit"}):fmt(r.ts));
+ const mk=x=>({label:x[0],data:rows.map(r=>r[x[1]]),borderColor:x[2],backgroundColor:x[2],pointRadius:0,borderWidth:2,tension:.25,yAxisID:x[3]||"y"});
+ const ds=stMt=="pm"?[["PM2.5","pm25","#d93a3a"],["PM10","pm10","#0b74b0"],["PM1","pm1","#43902a"]].map(mk):[["Harorat °C","temperature","#f08a24"],["Namlik %","humidity","#0b74b0"],["Bosim hPa","pressure","#7b3fa0","y2"]].map(mk);
+ mkChart("stCv",{type:"line",data:{labels:lab,datasets:ds},options:OPT({plugins:{legend:{display:true}},scales:stMt=="pm"?{x:{ticks:{maxTicksLimit:8}}}:{x:{ticks:{maxTicksLimit:8}},y:{},y2:{position:"right",grid:{drawOnChartArea:false}}}})});
+ const pm=rows.map(r=>r.pm25).filter(v=>v!=null);
+ $("stN").textContent=pm.length?`PM2.5: maksimum ${Math.max(...pm).toFixed(1)}, oʻrtacha ${(pm.reduce((a,b)=>a+b,0)/pm.length).toFixed(1)} µg/m³ (${rows.length} nuqta).`:"Bu davrda maʼlumot yoʻq.";
+ $("stMap").onclick=()=>{location.hash="#home";setTimeout(()=>{if(sel!=stSel)pick(stSel)},200)}}
+
+/* ---------- Hududlar ---------- */
+let rgD=30,smS="city",smD=7;
+async function pgRegions(){await needD();tabs("rgT",{7:"Haftalik",30:"Oylik",365:"Yillik"},rgD,k=>{rgD=+k;pgRegions()});
+ let R;try{R=await J("/api/regions?days="+rgD)}catch(e){$("rgK").textContent="Maʼlumot yoʻq";return}
+ const it=R.items,ci=it.filter(x=>x.zone!="green"),c=R.groups.city,g=R.groups.green;
+ $("rgK").innerHTML=kp([[c!=null?c.toFixed(1)+" µg/m³":"—","Shahar oʻrtachasi (PM2.5)"],[g!=null?g.toFixed(1)+" µg/m³":"—","🌿 Yashil hududlar (PM2.5)"],[c&&g?Math.round((1-g/c)*100)+"%":"—","Yashil hududlar shahardan qancha toza"],[ci.filter(x=>x.pm25>15).length+"/"+ci.length,"Shahar hududlari JSST me'yoridan yuqori"]]);
+ mkChart("rgCv",{type:"bar",data:{labels:it.map(x=>(x.zone=="green"?"🌿 ":"")+x.name),datasets:[{data:it.map(x=>+x.pm25.toFixed(1)),backgroundColor:it.map(x=>catC(x.pm25))}]},options:OPT({indexAxis:"y",scales:{x:{title:{display:true,text:"PM2.5, µg/m³ (JSST 24 soatlik yoʻriqnomasi: 15)"}}}})});
+ $("rgTbl").innerHTML="<tr><th>№</th><th>Hudud</th><th>PM2.5</th><th>PM10</th><th>Maks.</th><th>JSST dan ×</th><th>Holat</th><th>Tendensiya</th><th>Me'yordan yuqori kunlar</th></tr>"+it.map((x,i)=>`<tr class="clk" data-d="${x.device_id}"><td>${i+1}</td><td>${x.zone=="green"?"🌿 ":""}${x.name}</td><td><b>${x.pm25.toFixed(1)}</b></td><td>${x.pm10.toFixed(1)}</td><td>${x.max.toFixed(0)}</td><td>${x.ratio}×</td><td style="color:${catC(x.pm25)}">${CATN[x.level]}</td><td>${x.trend==null?"—":(x.trend>0?"▲ +":"▼ ")+x.trend+"%"}</td><td>${x.pct_over}%</td></tr>`).join("");
+ $("rgTbl").querySelectorAll(".clk").forEach(r=>r.onclick=()=>{smS=r.dataset.d;smD=rgD==7||rgD==30||rgD==365?rgD:30;location.hash="#summary"})}
+
+/* ---------- Tahlillar ---------- */
+let anS="city",anD=30,anP="pm25";
+async function pgAnalytics(){await needD();
+ $("anS").innerHTML=opts(scopeList(),anS);$("anS").onchange=e=>{anS=e.target.value;pgAnalytics()};
+ $("anP").innerHTML=opts(Object.entries(PNAME),anP);$("anP").onchange=e=>{anP=e.target.value;pgAnalytics()};
+ tabs("anT",{7:"Haftalik",30:"Oylik",90:"Choraklik",365:"Yillik"},anD,k=>{anD=+k;pgAnalytics()});
+ let a;try{a=await J(`/api/analytics?scope=${anS}&days=${anD}&param=${anP}`)}catch(e){$("anK").textContent="Bu tanlov uchun maʼlumot yoʻq";return}
+ const u=a.unit,s=a.stats,pmz=anP=="pm25",bc=v=>pmz?catC(v):"#0b74b0";
+ $("anK").innerHTML=kp([[s.avg+" "+u,"Oʻrtacha"],[s.median+" "+u,"Median"],[s.p95+" "+u,"95-persentil"],[s.max+" "+u,"Maksimum ("+a.peak+")"],[s.min+" "+u,"Minimum"],[s.std,"Standart ogʻish"],[s.n,"Oʻlchovlar soni"],[a.trend==null?"—":(a.trend>0?"+":"")+a.trend+"%","Oldingi shunday davrga nisbatan"]]);
+ $("anH").textContent=`${a.hudud} — ${a.name}, dinamika (${a.bucket=="%Y-%m"?"oylar":a.bucket=="%Y-%m-%d"?"kunlar":"soatlar"} boʻyicha, ${u})`;
+ mkChart("anC1",{type:"line",data:{labels:a.series.map(x=>x[0]),datasets:[{label:"Oʻrtacha",data:a.series.map(x=>x[1]),borderColor:"#2e2483",backgroundColor:"rgba(46,36,131,.12)",fill:true,tension:.25,pointRadius:a.series.length<40?3:0},{label:"Maksimum",data:a.series.map(x=>x[2]),borderColor:"#d93a3a",borderDash:[5,4],pointRadius:0,tension:.25}]},options:OPT({plugins:{legend:{display:true}},scales:{x:{ticks:{maxTicksLimit:10}}}})});
+ mkChart("anC2",{type:"bar",data:{labels:a.hourly.map((v,h)=>h),datasets:[{data:a.hourly,backgroundColor:a.hourly.map(v=>bc(v))}]},options:OPT()});
+ mkChart("anC3",{type:"bar",data:{labels:WD,datasets:[{data:a.weekday,backgroundColor:a.weekday.map(v=>bc(v))}]},options:OPT()});
+ mkChart("anC4",{type:"bar",data:{labels:a.hist.counts.map((c,i)=>a.hist.edges[i]+"–"+a.hist.edges[i+1]),datasets:[{data:a.hist.counts,backgroundColor:"#0b74b0"}]},options:OPT({scales:{x:{ticks:{maxRotation:60}}}})});
+ $("anTb").innerHTML=[["Oʻlchovlar soni",s.n],["Minimum",s.min+" "+u],["Oʻrtacha",s.avg+" "+u],["Median",s.median+" "+u],["95-persentil",s.p95+" "+u],["Maksimum",s.max+" "+u],["Standart ogʻish",s.std],["Eng yuqori soat",String(a.top_hour).padStart(2,"0")+":00"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+ const fl=a.heat.flat().filter(v=>v!=null),mn=Math.min(...fl),mx=Math.max(...fl);
+ $("anHm").innerHTML='<table class="hm"><tr><th></th>'+[...Array(24).keys()].map(h=>`<th>${h}</th>`).join("")+"</tr>"+a.heat.map((r,i)=>`<tr><th>${WD[i]}</th>`+r.map(v=>`<td title="${v??""}" style="background:rgba(46,36,131,${v==null?0:.08+.85*(v-mn)/((mx-mn)||1)})"></td>`).join("")+"</tr>").join("")+"</table>"}
+
+/* ---------- Umumiy xulosa ---------- */
+let smTok=0;
+async function pgSummary(){await needD();const tok=++smTok;
+ $("smS").innerHTML=opts(scopeList(),smS);$("smS").onchange=e=>{smS=e.target.value;pgSummary()};
+ tabs("smT",{7:"Haftalik (7 kun)",30:"Oylik (30 kun)",365:"Yillik (365 kun)"},smD,k=>{smD=+k;pgSummary()});
+ $("smAI").textContent="AI umumiy xulosa tayyorlanmoqda…";
+ const aiP=J(`/api/analytics/ai?scope=${smS}&days=${smD}`).catch(()=>null);
+ let a;try{a=await J(`/api/analytics?scope=${smS}&days=${smD}&param=pm25`)}catch(e){$("smK").textContent="Bu tanlov uchun maʼlumot yoʻq";$("smAI").textContent="";return}
+ if(tok!=smTok)return;
+ const s=a.stats,P=Object.fromEntries(a.pollutants.map(p=>[p.k,p])),pm=P.pm25,dom=a.pollutants.find(p=>p.k==a.dominant),nd=a.categories_days.reduce((x,y)=>x+y,0)||1;
+ $("smK").innerHTML=kp([[s.avg+" µg/m³",`Oʻrtacha PM2.5 — ${CATN[lv(s.avg)]}`],[pm.ratio+"×","JSST 24 soatlik yoʻriqnomasidan (15)"],[pm.days_over+"/"+nd,"Me'yordan oshgan kunlar ("+Math.round(100*pm.days_over/nd)+"%)"],[s.max+" µg/m³","Maksimum ("+a.peak+")"],[a.worst_day[1]+" µg/m³","Eng iflos kun ("+a.worst_day[0]+")"],[a.trend==null?"—":(a.trend>0?"+":"")+a.trend+"%","Oldingi shunday davrga nisbatan"],[dom?dom.name+" "+dom.share+"%":"—","Eng katta taʼsir ulushi"],[(a.compare.green!=null&&a.compare.city!=null&&smS=="city")?a.compare.green+" / "+a.compare.city:"—","🌿 yashil / shahar PM2.5"]]);
+ mkChart("smC1",{type:"doughnut",data:{labels:a.pollutants.map(p=>p.name),datasets:[{data:a.pollutants.map(p=>p.share),backgroundColor:a.pollutants.map(p=>POLC[p.k])}]},options:OPT({plugins:{legend:{display:true,position:"right"},tooltip:{callbacks:{label:c=>c.label+": "+c.parsed+"%"}}}})});
+ $("smDom").textContent=dom?`Eng katta taʼsir: ${dom.name} — ${dom.share}% (me'yordan ${dom.ratio} marta yuqori).`:"";
+ mkChart("smC2",{type:"line",data:{labels:a.series.map(x=>x[0]),datasets:[{label:"Oʻrtacha",data:a.series.map(x=>x[1]),borderColor:"#2e2483",backgroundColor:"rgba(46,36,131,.12)",fill:true,tension:.25,pointRadius:a.series.length<40?3:0},{label:"JSST 24 soatlik (15)",data:a.series.map(()=>15),borderColor:"#2e9e5b",borderDash:[6,4],pointRadius:0}]},options:OPT({plugins:{legend:{display:true}},scales:{x:{ticks:{maxTicksLimit:10}}}})});
+ $("smCat").innerHTML='<div class="seg">'+a.categories_days.map((c,i)=>`<i style="width:${100*c/nd}%;background:${CH[i]}" title="${CATN[i]}: ${c} kun"></i>`).join("")+'</div><div class="legend">'+a.categories_days.map((c,i)=>`<span><i class="dot" style="background:${CH[i]}"></i>${CATN[i]}: ${c} kun (${Math.round(100*c/nd)}%)</span>`).join("")+"</div>";
+ $("smTb").innerHTML="<tr><th>Modda</th><th>Oʻrtacha</th><th>JSST 24 soatlik</th><th>Me'yordan ×</th><th>Taʼsir ulushi</th><th>Me'yordan oshgan kunlar</th>"+(smD>=365?"<th>JSST yillik ×</th>":"")+"</tr>"+a.pollutants.map(p=>`<tr><td><b>${p.name}</b></td><td>${p.mean} ${p.unit}</td><td>${p.who24} ${p.unit}</td><td style="color:${p.ratio>1?"var(--c3)":"var(--c0)"}"><b>${p.ratio}×</b></td><td><b>${p.share}%</b></td><td>${p.days_over}/${p.days_total}</td>${smD>=365?`<td>${p.year_ratio?p.year_ratio+"×":"—"}</td>`:""}</tr>`).join("");
+ const r=await aiP;if(tok==smTok)$("smAI").innerHTML=r?aiHtml(r):"AI xulosani olib boʻlmadi."}
+
+/* ---------- Router ---------- */
+const PAGES=["home","stations","regions","analytics","summary","info"],TTL={home:"Bosh sahifa",stations:"Stansiyalar",regions:"Hududlar",analytics:"Tahlillar",summary:"Umumiy xulosa",info:"Maʼlumot va standartlar"};
+function route(){let p=(location.hash||"#home").slice(1);if(!PAGES.includes(p))p="home";
+ PAGES.forEach(x=>$("p-"+x).classList.toggle("hide",x!=p));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p==p));
+ $("crumbT").textContent=TTL[p];if(p=="home"&&map)setTimeout(()=>map.invalidateSize(),60);
+ ({stations:pgStations,regions:pgRegions,analytics:pgAnalytics,summary:pgSummary}[p]||(()=>{}))();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
 </script></body></html>
