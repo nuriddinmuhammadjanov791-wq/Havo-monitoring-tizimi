@@ -20,7 +20,7 @@ nav a{color:#fff;text-decoration:none;padding:9px 14px;font-size:14px;white-spac
 .crumb{max-width:1240px;margin:0 auto;padding:10px 16px 0;font-size:13px;color:var(--mu)}
 main{max-width:1240px;margin:0 auto;padding:10px 16px 24px;display:grid;gap:14px}
 .top,.bot{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:960px){.top{grid-template-columns:2fr 1fr}.bot{grid-template-columns:1.6fr 1fr 1fr}}
+@media(min-width:960px){.top{grid-template-columns:2fr 1fr}.bot{grid-template-columns:2.2fr 1fr}}
 .card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--blue);border-radius:3px;padding:14px 16px}
 .card h2{font-size:16px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--bd);color:var(--navy);font-weight:600}
 #map{height:400px;border:1px solid var(--bd);background:#dfe6ee}@media(min-width:960px){#map{height:540px}}
@@ -43,7 +43,7 @@ button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .lab{display:flex;gap:3px;font-size:10px;color:var(--mu)}.lab span{flex:1;text-align:center}
 .aibox{white-space:pre-line;font-size:14px}.aibox b{color:var(--navy)}
 .tag{font-size:11px;font-weight:700;padding:1px 6px;background:var(--blue);color:#fff;border-radius:2px}
-.hide{display:none}
+.hide{display:none}.rk{cursor:pointer;padding:6px 0;border-bottom:1px solid var(--bd)}.rr{display:flex;justify-content:space-between;font-size:14px}.rb{height:6px;background:var(--bd);border-radius:3px;margin-top:3px}.rb i{display:block;height:100%;border-radius:3px}
 footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;text-align:center}
 .err{padding:30px;text-align:center;color:var(--mu)}
 </style></head><body>
@@ -58,14 +58,14 @@ footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;tex
 <section class="card"><h2>Toshkent shahri xaritasi <span class="sub">(stansiyani bosing)</span></h2><div id="map"></div>
 <div class="legend"><span><i class="dot" style="background:var(--c0)"></i>Yaxshi</span><span><i class="dot" style="background:var(--c1)"></i>Oʻrtacha</span><span><i class="dot" style="background:var(--c2)"></i>Nosogʻlom</span><span><i class="dot" style="background:var(--c3)"></i>Juda nosogʻlom</span><span><i class="dot" style="background:var(--c4)"></i>Xavfli</span><span><i class="dot" style="background:#888"></i>Oflayn</span></div>
 <div class="sub" style="margin-top:6px">Issiqlik xaritasi — stansiyalar oʻlchovlari orasidagi interpolyatsiya (taxminiy tasvir). Qatlamlarni xaritaning oʻng yuqorisidagi tugmadan yoqing/oʻchiring.</div><div class="sub" id="dnote"></div></section>
-<section class="card"><h2 id="sumT">Umumiy koʻrsatkichlar</h2><span class="badge" id="ov"></span><table id="sum" style="margin-top:8px"></table></section></div>
+<div style="display:grid;gap:14px;align-content:start"><section class="card"><h2 id="sumT">Umumiy koʻrsatkichlar</h2><span class="badge" id="ov"></span><table id="sum" style="margin-top:8px"></table></section><section class="card"><h2>Stansiyalar</h2><table><tr><td>Jami</td><td class="big" id="s1"></td></tr><tr><td>Faol</td><td class="big" id="s2" style="color:var(--c0)"></td></tr><tr><td>Oflayn</td><td class="big" id="s3" style="color:var(--c3)"></td></tr></table><div class="sub" id="fault"></div></section></div></div>
 
 <section class="card hide" id="detC"><h2 id="detT"></h2><div id="det"></div></section>
 
 <div class="bot">
-<section class="card"><h2 id="aiT">AI tahlil va xulosa</h2><div class="aibox" id="ai">Xaritadan stansiyani tanlang: statistika, eng yomon soatlar va AI tavsiyalari shu yerda chiqadi.</div></section>
-<section class="card"><h2>Stansiyalar</h2><table><tr><td>Jami</td><td class="big" id="s1"></td></tr><tr><td>Faol</td><td class="big" id="s2" style="color:var(--c0)"></td></tr><tr><td>Oflayn</td><td class="big" id="s3" style="color:var(--c3)"></td></tr></table><div class="sub" id="fault"></div></section>
-<section class="card"><h2>Eng ifloslangan hudud</h2><div class="tabs" id="pt"></div><div id="top3"></div><div class="sub" id="pn"></div></section>
+<section class="card"><h2 id="aiT">AI tahlil va xulosa</h2><div class="aibox" id="ai">AI tahlil tayyorlanmoqda…</div></section>
+
+<section class="card"><h2>Eng ifloslangan hududlar (statistika)</h2><div class="tabs" id="pt"></div><div id="top3"></div><div class="sub" id="pn"></div></section>
 </div></main>
 <footer>Toshkent shahri havo sifati monitoringi · Maʼlumotlar ESP32 sensor stansiyalaridan olinadi</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -118,7 +118,9 @@ function render(){
  $("s1").textContent=all.length;$("s2").textContent=on.length;$("s3").textContent=all.length-on.length;
  $("fault").textContent=all.filter(s=>!s.online).map(s=>s.name+": oxirgi signal "+(s.last_ts?Math.round((D.now-s.last_ts)/60)+" daq. oldin":"yoʻq")).join(" · ");
  const top=[...on].sort((x,y)=>y.value-x.value).slice(0,3);
- $("top3").innerHTML=top.map((s,i)=>`<div class="rank"><span>${i+1}. ${s.name}</span><b style="color:${CH[s.level]}">${s.value.toFixed(0)} µg/m³</b></div>`).join("");
+ const rk=[...on].sort((x,y)=>y.value-x.value),mxv=Math.max(...rk.map(s=>s.value),1);
+ $("top3").innerHTML=rk.map((s,i)=>`<div class="rk" data-d="${s.device_id}"><div class="rr"><span>${i+1}. ${s.name}</span><b style="color:${CH[s.level]}">${s.value.toFixed(0)} µg/m³</b></div><div class="rb"><i style="width:${s.value/mxv*100}%;background:${CH[s.level]}"></i></div></div>`).join("");
+ $("top3").querySelectorAll(".rk").forEach(e=>e.onclick=()=>{if(sel!=e.dataset.d)pick(e.dataset.d)});
  $("pn").textContent="Mezon: PM2.5, "+(per=="now"?"hozirgi qiymat":PER[per]+" oʻrtachasi")+".";
  $("pt").innerHTML=Object.keys(PER).map(p=>`<button class="${p==per?"on":""}" data-p="${p}">${PER[p]}</button>`).join("");
  $("pt").querySelectorAll("button").forEach(b=>b.onclick=()=>{per=b.dataset.p;load()});
@@ -126,25 +128,29 @@ function render(){
  if(map)all.forEach((s,i)=>{if(!mk[s.device_id]){mk[s.device_id]=L.marker([s.lat,s.lon],{icon:icon(s,i)}).addTo(map).on("click",()=>pick(s.device_id));mk[s.device_id].bindTooltip(s.name)}else mk[s.device_id].setIcon(icon(s,i))});
 }
 async function load(){const r=await fetch("/api/stations?period="+per);D=await r.json();last=Date.now();drawHeat(true);render()}
+function showAI(a){
+ const t=esc(a.text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/gm,"").replace(/^([A-ZʻʼŌ' ()\-]+(?:\([^)]*\))?:)$/gm,"<b>$1</b>");
+ $("ai").innerHTML=t+`<div class="sub" style="margin-top:10px"><span class="tag">${a.source=="ai"?"AI":"STATISTIK QOIDALAR"}</span> Sabablar tasdiqlanmagan taxminlar; amaldagi choralar mutaxassislar bilan kelishilishi kerak.${a.note?"<br>Eslatma: AI ishlamadi — "+esc(a.note):""}</div>`}
+async function loadCity(){$("aiT").textContent="AI xulosa — Toshkent shahri: ifloslangan hududlar statistikasi";$("ai").textContent="AI tahlil tayyorlanmoqda…";
+ try{const a=await (await fetch("/api/city/ai")).json();if(!sel)showAI(a)}catch(e){if(!sel)$("ai").textContent="Tahlilni olib boʻlmadi."}}
 async function pick(dev){
  sel=sel==dev?null:dev;render();
- if(!sel){$("detC").classList.add("hide");$("aiT").textContent="AI tahlil va xulosa";$("ai").textContent="Xaritadan stansiyani tanlang.";return}
+ if(!sel){$("detC").classList.add("hide");loadCity();return}
  const s=D.stations.find(x=>x.device_id==dev);
  $("detC").classList.remove("hide");$("detT").textContent=`${s.name} stansiyasi (${s.district}) — statistika, 7 kun`;$("det").textContent="Yuklanmoqda…";
  $("aiT").textContent=`AI xulosa — ${s.name}`;$("ai").textContent="AI tahlil tayyorlanmoqda…";
  try{
   const st=await (await fetch(`/api/stations/${dev}/stats`)).json();if(sel!=dev)return;
   const mx=Math.max(...st.hourly,1);
-  $("det").innerHTML=`<div class="kp"><div><b>${st.avg}</b><span>Oʻrtacha PM2.5, µg/m³</span></div><div><b>${st.max}</b><span>Maksimum (${fmt(st.peak_ts)})</span></div><div><b>${st.trend==null?"—":(st.trend>0?"+":"")+st.trend+"%"}</b><span>Oxirgi 24 soat va oldingi 24 soat</span></div><div><b>${st.peak_hours.map(h=>String(h).padStart(2,"0")+":00").join(", ")}</b><span>Eng yomon soatlar</span></div></div>
+  $("det").innerHTML=`<div class="kp"><div><b>${st.avg}</b><span>Oʻrtacha PM2.5, µg/m³</span></div><div><b>${st.max}</b><span>Maksimum (${fmt(st.peak_ts)})</span></div><div><b>${st.trend==null?"—":(st.trend>0?"+":"")+st.trend+"%"}</b><span>Oxirgi 24 soat va oldingi 24 soat</span></div><div><b>${st.peak_hours.map(h=>String(h).padStart(2,"0")+":00").join(", ")}</b><span>Eng yomon soatlar</span></div><div><b>${st.rank}/${st.n_st}</b><span>Reyting (1 — eng ifloslangan)</span></div><div><b>${st.vs_city>0?"+":""}${st.vs_city}%</b><span>Shahar oʻrtachasidan (${st.city_avg} µg/m³)</span></div><div><b>${st.pct_over}%</b><span>Vaqtning PM2.5 &gt; 55 ulushi</span></div></div>
   <div class="sub" style="margin-bottom:4px">Sutkaning soatlari boʻyicha oʻrtacha PM2.5 (Toshkent vaqti); belgilangani — eng yomon soatlar</div>
   <div class="bars">${st.hourly.map((v,h)=>`<i class="${st.peak_hours.includes(h)?"pk":""}" title="${h}:00 — ${v}" style="height:${v/mx*100}%;background:${CH[lv(v)]}"></i>`).join("")}</div>
   <div class="lab">${st.hourly.map((v,h)=>`<span>${h%3==0?h:""}</span>`).join("")}</div>`;
   const a=await (await fetch(`/api/stations/${dev}/ai`)).json();if(sel!=dev)return;
-  const t=esc(a.text).replace(/^([A-ZʻʼŌ' ()\-]+(?:\([^)]*\))?:)$/gm,"<b>$1</b>");
-  $("ai").innerHTML=t+`<div class="sub" style="margin-top:8px"><span class="tag">${a.source=="ai"?"AI":"QOIDALAR"}</span> Sabablar tasdiqlanmagan taxminlar; amaldagi choralar mutaxassislar bilan kelishilishi kerak.</div>`;
+  showAI(a);
  }catch(e){$("det").textContent="Maʼlumotni olib boʻlmadi.";$("ai").textContent=""}
 }
-initMap();load();
+initMap();load();loadCity();
 const es=new EventSource("/api/stream");es.onmessage=e=>{if(per=="now"){D=JSON.parse(e.data);last=Date.now();render()}};
 setInterval(()=>{$("upd").textContent="Oxirgi yangilanish "+Math.round((Date.now()-last)/1000)+" soniya oldin"},1000);
 </script></body></html>
