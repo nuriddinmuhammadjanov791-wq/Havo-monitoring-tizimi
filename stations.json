@@ -1,14 +1,242 @@
 [
-{"device_id":"CHR-001","name":"Chorsu","district":"Shayxontohur","lat":41.3265,"lon":69.2345,"demo_base":78,"nearby":{"roads":["Gulobod ko'chasi","Beruniy ko'chasi"],"objects":["Chorsu bozori","Eski shahar avtovokzali","zich savdo rastalari"]}},
-{"device_id":"YNS-001","name":"Yunusobod","district":"Yunusobod","lat":41.3640,"lon":69.2870,"demo_base":58,"nearby":{"roads":["Amir Temur shoh ko'chasi"],"objects":["Yunusobod bozori","qurilish maydonlari"]}},
-{"device_id":"OLM-001","name":"Olmazor","district":"Olmazor","lat":41.3500,"lon":69.2100,"demo_base":66,"nearby":{"roads":["tuman magistral yo'llari"],"objects":["turar-joy massivlari","kichik ishlab chiqarish korxonalari"]}},
-{"device_id":"MUL-001","name":"Mirzo Ulug'bek","district":"Mirzo Ulug'bek","lat":41.3380,"lon":69.3330,"demo_base":61,"nearby":{"roads":["Mirzo Ulug'bek ko'chasi"],"objects":["qurilish ishlari","yirik chorraha"]}},
-{"device_id":"UCH-001","name":"Uchtepa","district":"Uchtepa","lat":41.2950,"lon":69.1550,"demo_base":44,"nearby":{"roads":["tuman magistral yo'llari"],"objects":["bozor","turar-joy hududlari"]}},
-{"device_id":"CHL-001","name":"Chilonzor","district":"Chilonzor","lat":41.2750,"lon":69.2000,"demo_base":39,"nearby":{"roads":["Bunyodkor shoh ko'chasi"],"objects":["Chilonzor bozori","turar-joy massivlari"]}},
-{"device_id":"YAK-001","name":"Yakkasaroy","district":"Yakkasaroy","lat":41.2900,"lon":69.2600,"demo_base":34,"nearby":{"roads":["Shota Rustaveli ko'chasi"],"objects":["bog'lar va xiyobonlar","ma'muriy binolar"]}},
-{"device_id":"MRB-001","name":"Mirobod","district":"Mirobod","lat":41.3050,"lon":69.2850,"demo_base":37,"nearby":{"roads":["Amir Temur shoh ko'chasi"],"objects":["Mirobod bozori","markaziy chorrahalar"]}},
-{"device_id":"YSH-001","name":"Yashnobod","district":"Yashnobod","lat":41.3000,"lon":69.3300,"demo_base":42,"nearby":{"roads":["tuman magistral yo'llari"],"objects":["sanoat va ombor hududlari"]}},
-{"device_id":"SRG-001","name":"Sergeli","district":"Sergeli","lat":41.2250,"lon":69.2250,"demo_base":28,"demo_offline":true,"nearby":{"roads":["Toshkent halqa avtomobil yo'li"],"objects":["sanoat zonalari","qurilish ishlari"]}},
-{"device_id":"YNH-001","name":"Yangihayot","district":"Yangihayot","lat":41.3600,"lon":69.1350,"demo_base":24,"nearby":{"roads":["tuman yo'llari"],"objects":["qishloq xo'jaligi yerlari","qurilish maydonlari"]}},
-{"device_id":"BKT-001","name":"Bektemir","district":"Bektemir","lat":41.2400,"lon":69.3400,"demo_base":31,"nearby":{"roads":["Toshkent halqa avtomobil yo'li"],"objects":["sanoat korxonalari","yuk transporti yoʻnalishlari"]}}
+{
+"device_id": "CHR-001",
+"name": "Chorsu",
+"district": "Shayxontohur",
+"lat": 41.3265,
+"lon": 69.2345,
+"demo_base": 78,
+"nearby": {
+"roads": [
+"Gulobod ko'chasi",
+"Beruniy ko'chasi"
+],
+"objects": [
+"Chorsu bozori",
+"Eski shahar avtovokzali",
+"zich savdo rastalari"
+]
+}
+},
+{
+"device_id": "YNS-001",
+"name": "Yunusobod",
+"district": "Yunusobod",
+"lat": 41.364,
+"lon": 69.287,
+"demo_base": 58,
+"nearby": {
+"roads": [
+"Amir Temur shoh ko'chasi"
+],
+"objects": [
+"Yunusobod bozori",
+"qurilish maydonlari"
+]
+}
+},
+{
+"device_id": "OLM-001",
+"name": "Olmazor",
+"district": "Olmazor",
+"lat": 41.35,
+"lon": 69.21,
+"demo_base": 66,
+"nearby": {
+"roads": [
+"tuman magistral yo'llari"
+],
+"objects": [
+"turar-joy massivlari",
+"kichik ishlab chiqarish korxonalari"
+]
+}
+},
+{
+"device_id": "MUL-001",
+"name": "Mirzo Ulug'bek",
+"district": "Mirzo Ulug'bek",
+"lat": 41.338,
+"lon": 69.333,
+"demo_base": 61,
+"nearby": {
+"roads": [
+"Mirzo Ulug'bek ko'chasi"
+],
+"objects": [
+"qurilish ishlari",
+"yirik chorraha"
+]
+}
+},
+{
+"device_id": "UCH-001",
+"name": "Uchtepa",
+"district": "Uchtepa",
+"lat": 41.295,
+"lon": 69.155,
+"demo_base": 44,
+"nearby": {
+"roads": [
+"tuman magistral yo'llari"
+],
+"objects": [
+"bozor",
+"turar-joy hududlari"
+]
+}
+},
+{
+"device_id": "CHL-001",
+"name": "Chilonzor",
+"district": "Chilonzor",
+"lat": 41.275,
+"lon": 69.2,
+"demo_base": 39,
+"nearby": {
+"roads": [
+"Bunyodkor shoh ko'chasi"
+],
+"objects": [
+"Chilonzor bozori",
+"turar-joy massivlari"
+]
+}
+},
+{
+"device_id": "YAK-001",
+"name": "Yakkasaroy",
+"district": "Yakkasaroy",
+"lat": 41.29,
+"lon": 69.26,
+"demo_base": 34,
+"nearby": {
+"roads": [
+"Shota Rustaveli ko'chasi"
+],
+"objects": [
+"bog'lar va xiyobonlar",
+"ma'muriy binolar"
+]
+}
+},
+{
+"device_id": "MRB-001",
+"name": "Mirobod",
+"district": "Mirobod",
+"lat": 41.305,
+"lon": 69.285,
+"demo_base": 37,
+"nearby": {
+"roads": [
+"Amir Temur shoh ko'chasi"
+],
+"objects": [
+"Mirobod bozori",
+"markaziy chorrahalar"
+]
+}
+},
+{
+"device_id": "YSH-001",
+"name": "Yashnobod",
+"district": "Yashnobod",
+"lat": 41.3,
+"lon": 69.33,
+"demo_base": 42,
+"nearby": {
+"roads": [
+"tuman magistral yo'llari"
+],
+"objects": [
+"sanoat va ombor hududlari"
+]
+}
+},
+{
+"device_id": "SRG-001",
+"name": "Sergeli",
+"district": "Sergeli",
+"lat": 41.225,
+"lon": 69.225,
+"demo_base": 28,
+"demo_offline": true,
+"nearby": {
+"roads": [
+"Toshkent halqa avtomobil yo'li"
+],
+"objects": [
+"sanoat zonalari",
+"qurilish ishlari"
+]
+}
+},
+{
+"device_id": "YNH-001",
+"name": "Yangihayot",
+"district": "Yangihayot",
+"lat": 41.36,
+"lon": 69.135,
+"demo_base": 24,
+"nearby": {
+"roads": [
+"tuman yo'llari"
+],
+"objects": [
+"qishloq xo'jaligi yerlari",
+"qurilish maydonlari"
+]
+}
+},
+{
+"device_id": "BKT-001",
+"name": "Bektemir",
+"district": "Bektemir",
+"lat": 41.24,
+"lon": 69.34,
+"demo_base": 31,
+"nearby": {
+"roads": [
+"Toshkent halqa avtomobil yo'li"
+],
+"objects": [
+"sanoat korxonalari",
+"yuk transporti yoʻnalishlari"
+]
+}
+},
+{
+"device_id": "GRN-001",
+"name": "Botanika bogʻi",
+"district": "Mirzo Ulugʻbek",
+"zone": "green",
+"lat": 41.344,
+"lon": 69.317,
+"demo_base": 13,
+"nearby": {
+"roads": [
+"bogʻ atrofidagi yoʻllar"
+],
+"objects": [
+"Botanika bogʻi (yashil massiv)"
+]
+}
+},
+{
+"device_id": "GRN-002",
+"name": "Markaziy yashil zona",
+"district": "Mirobod",
+"zone": "green",
+"lat": 41.3125,
+"lon": 69.279,
+"demo_base": 17,
+"nearby": {
+"roads": [
+"park atrofidagi yoʻllar"
+],
+"objects": [
+"shahar markazidagi park va xiyobonlar"
+]
+}
+}
 ]
