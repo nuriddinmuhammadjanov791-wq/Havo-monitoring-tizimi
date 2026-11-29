@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toshkent shahri havo sifati monitoringi</title>
+<link rel="icon" href="/static/logo.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--navy:#2e2483;--blue:#0b74b0;--gr:#43902a;--bg:#eef1f5;--card:#fff;--tx:#1b2430;--mu:#5d6b7c;--bd:#cfd7e1;
+--c0:#2e9e5b;--c1:#e5b800;--c2:#f08a24;--c3:#d93a3a;--c4:#7b3fa0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.stripe{height:6px;background:linear-gradient(90deg,var(--navy) 0 33%,var(--blue) 33% 66%,var(--gr) 66%)}
+header{background:var(--navy);color:#fff}
+.hd{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd img{height:58px;background:#fff;border-radius:6px;padding:3px}
+.hd h1{font-size:19px;margin:0;font-weight:600}.hd small{opacity:.85;font-size:12px;display:block}
+.sp{flex:1}.demo{background:#fff3cd;color:#6b4e00;padding:3px 10px;font-size:12px;font-weight:700;border-radius:3px}
+nav{background:var(--blue)}nav div{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;font-size:14px;white-space:nowrap}nav a.on{background:var(--navy)}
+.crumb{max-width:1240px;margin:0 auto;padding:10px 16px 0;font-size:13px;color:var(--mu)}
+main{max-width:1240px;margin:0 auto;padding:10px 16px 24px;display:grid;gap:14px}
+.top,.bot{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:960px){.top{grid-template-columns:2fr 1fr}.bot{grid-template-columns:1.6fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--blue);border-radius:3px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--bd);color:var(--navy);font-weight:600}
+#map{height:400px;border:1px solid var(--bd);background:#dfe6ee}@media(min-width:960px){#map{height:540px}}
+.mk{width:30px;height:30px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.45);font-size:12px}
+.mk.sel{width:38px;height:38px;margin:-4px;box-shadow:0 0 0 3px var(--navy)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--mu)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.badge{display:inline-block;font-weight:700;color:#fff;padding:5px 14px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;font-weight:700}td small{color:var(--mu);font-weight:400}
+.big{font-size:30px;font-weight:700;line-height:1.1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:var(--tx);padding:4px 10px;cursor:pointer;border-radius:3px}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rank{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)}
+.sub{font-size:12px;color:var(--mu)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kp div{border:1px solid var(--bd);padding:8px 10px;border-radius:3px}.kp b{display:block;font-size:20px}.kp span{font-size:12px;color:var(--mu)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--bd)}
+.bars i{flex:1;display:block;min-height:3px;border-radius:2px 2px 0 0}.bars i.pk{outline:2px solid var(--navy);outline-offset:1px}
+.lab{display:flex;gap:3px;font-size:10px;color:var(--mu)}.lab span{flex:1;text-align:center}
+.aibox{white-space:pre-line;font-size:14px}.aibox b{color:var(--navy)}
+.tag{font-size:11px;font-weight:700;padding:1px 6px;background:var(--blue);color:#fff;border-radius:2px}
+.hide{display:none}
+footer{background:var(--navy);color:#cfd8e6;font-size:12px;padding:14px 16px;text-align:center}
+.err{padding:30px;text-align:center;color:var(--mu)}
+</style></head><body>
+<div class="stripe"></div>
+<header><div class="hd"><img src="/static/logo.jpg" alt="Logo">
+<div><h1>Toshkent shahri havo sifati monitoringi</h1><small>Atrof-muhit holatini real vaqtda kuzatish axborot tizimi</small></div>
+<span class="sp"></span><span class="demo hide" id="demo">DEMO MAʼLUMOT</span></div>
+<nav><div><a class="on" href="#">Bosh sahifa</a><a href="#">Stansiyalar</a><a href="#">Tahlillar</a><a href="#">Hududlar</a><a href="#">Maʼlumot</a></div></nav></header>
+<div class="crumb">Bosh sahifa › Havo sifati monitoringi › <b>Toshkent shahri</b> · <span id="upd">—</span></div>
+<main>
+<div class="top">
+<section class="card"><h2>Toshkent shahri xaritasi <span class="sub">(stansiyani bosing)</span></h2><div id="map"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c0)"></i>Yaxshi</span><span><i class="dot" style="background:var(--c1)"></i>Oʻrtacha</span><span><i class="dot" style="background:var(--c2)"></i>Nosogʻlom</span><span><i class="dot" style="background:var(--c3)"></i>Juda nosogʻlom</span><span><i class="dot" style="background:var(--c4)"></i>Xavfli</span><span><i class="dot" style="background:#888"></i>Oflayn</span></div>
+<div class="sub" style="margin-top:6px">Issiqlik xaritasi — stansiyalar oʻlchovlari orasidagi interpolyatsiya (taxminiy tasvir). Qatlamlarni xaritaning oʻng yuqorisidagi tugmadan yoqing/oʻchiring.</div><div class="sub" id="dnote"></div></section>
+<section class="card"><h2 id="sumT">Umumiy koʻrsatkichlar</h2><span class="badge" id="ov"></span><table id="sum" style="margin-top:8px"></table></section></div>
+
+<section class="card hide" id="detC"><h2 id="detT"></h2><div id="det"></div></section>
+
+<div class="bot">
+<section class="card"><h2 id="aiT">AI tahlil va xulosa</h2><div class="aibox" id="ai">Xaritadan stansiyani tanlang: statistika, eng yomon soatlar va AI tavsiyalari shu yerda chiqadi.</div></section>
+<section class="card"><h2>Stansiyalar</h2><table><tr><td>Jami</td><td class="big" id="s1"></td></tr><tr><td>Faol</td><td class="big" id="s2" style="color:var(--c0)"></td></tr><tr><td>Oflayn</td><td class="big" id="s3" style="color:var(--c3)"></td></tr></table><div class="sub" id="fault"></div></section>
+<section class="card"><h2>Eng ifloslangan hudud</h2><div class="tabs" id="pt"></div><div id="top3"></div><div class="sub" id="pn"></div></section>
+</div></main>
+<footer>Toshkent shahri havo sifati monitoringi · Maʼlumotlar ESP32 sensor stansiyalaridan olinadi</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const CN=["Yaxshi","Oʻrtacha","Nosogʻlom","Juda nosogʻlom","Xavfli"],CH=["#2e9e5b","#e5b800","#f08a24","#d93a3a","#7b3fa0"];
+const PER={now:"Hozirgi",today:"Bugun","7":"7 kun","30":"30 kun"};
+const lv=v=>v<=15?0:v<=35?1:v<=55?2:v<=150?3:4;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=ts=>new Date(ts*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+let D=null,sel=null,per="now",map,mk={},last=Date.now(),heat,dist,rend,distL=null,lastHeat=0;
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+const ST=[[0,[46,158,91]],[15,[46,158,91]],[35,[229,184,0]],[55,[240,138,36]],[100,[217,58,58]],[150,[123,63,160]]];
+function ramp(v){for(let i=1;i<ST.length;i++){if(v<=ST[i][0]){const a=ST[i-1],b=ST[i],t=(v-a[0])/(b[0]-a[0]||1);return "rgb("+a[1].map((c,k)=>Math.round(c+(b[1][k]-c)*t)).join(",")+")"}}return "rgb(123,63,160)"}
+const byDist=n=>D&&D.stations.find(s=>norm(s.district)==norm(n));
+function dstyle(f){const s=byDist(f.properties.name);return{color:"#2e2483",weight:sel&&s&&s.device_id==sel?3.5:1.6,fillColor:s&&s.online?CH[s.level]:"#888",fillOpacity:.1}}
+async function loadDist(){try{const g=await (await fetch("/api/districts")).json();
+ if(!g.features||!g.features.length){$("dnote").textContent="Tuman chegaralari yuklanmadi (README dagi 'Tuman chegaralari' boʻlimiga qarang).";return}
+ distL=L.geoJSON(g,{style:dstyle,onEachFeature:(f,l)=>{l.on("click",()=>{const s=byDist(f.properties.name);if(s)pick(s.device_id)});
+  l.bindTooltip(()=>{const s=byDist(f.properties.name);return f.properties.name+(s&&s.online?` — PM2.5: ${s.value.toFixed(0)} µg/m³`:" — maʼlumot yoʻq")},{sticky:true})}}).addTo(dist);render()}catch(e){}}
+function drawHeat(force){
+ if(!map||!heat||(!force&&Date.now()-lastHeat<20000))return;lastHeat=Date.now();heat.clearLayers();
+ const P=D.stations.filter(s=>s.online&&s.value!=null);if(!P.length)return;
+ const la0=41.19,la1=41.42,lo0=69.08,lo1=69.40,n=26,dla=(la1-la0)/n,dlo=(lo1-lo0)/n;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const la=la0+(i+.5)*dla,lo=lo0+(j+.5)*dlo;let w=0,v=0,dm=99;
+  P.forEach(s=>{const dy=(s.lat-la)*111,dx=(s.lon-lo)*83,d2=dx*dx+dy*dy+.25;w+=1/d2;v+=s.value/d2;dm=Math.min(dm,Math.sqrt(d2))});
+  if(dm>4.5)continue;
+  L.rectangle([[la-dla/2,lo-dlo/2],[la+dla/2,lo+dlo/2]],{renderer:rend,stroke:false,fillColor:ramp(v/w),fillOpacity:Math.max(.12,.5-dm/10),interactive:false}).addTo(heat)}}
+const col=s=>s.online&&s.level!=null?CH[s.level]:"#888";
+function initMap(){
+ if(typeof L==="undefined"){$("map").innerHTML='<div class="err">Xarita kutubxonasi yuklanmadi. Internet aloqasini tekshiring.</div>';return}
+ map=L.map("map").setView([41.3111,69.2797],11);
+ const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"© Esri"});
+ rend=L.canvas({padding:.5});heat=L.layerGroup().addTo(map);dist=L.layerGroup().addTo(map);
+ L.control.layers({"Xarita":osm,"Sunʼiy yoʻldosh":sat},{"Issiqlik xaritasi":heat,"Tuman chegaralari":dist}).addTo(map);loadDist();
+}
+function icon(s,i){return L.divIcon({className:"",iconSize:[30,30],html:`<div class="mk ${sel==s.device_id?"sel":""}" style="background:${col(s)}">${i+1}</div>`})}
+function avg(a,f){const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:0}
+function render(){
+ if(!D)return;$("demo").classList.toggle("hide",!D.demo);
+ const all=D.stations,on=all.filter(s=>s.online),a=sel?on.filter(s=>s.device_id==sel):on;
+ const pm=avg(a,s=>s.value),l=lv(pm),Lt=k=>avg(a,s=>s.latest&&s.latest[k]);
+ $("ov").textContent=a.length?CN[l]:"Maʼlumot yoʻq";$("ov").style.background=a.length?CH[l]:"#888";
+ const cur=sel&&all.find(s=>s.device_id==sel);
+ $("sumT").textContent="Umumiy koʻrsatkichlar — "+(cur?cur.name:"butun Toshkent");
+ const r=[["PM2.5",pm.toFixed(1),"µg/m³"],["PM10",Lt("pm10").toFixed(1),"µg/m³"],["PM1",Lt("pm1").toFixed(1),"µg/m³"],["CO",Lt("co").toFixed(2),"mg/m³"],["SO₂",Lt("so2").toFixed(1),"µg/m³"],["NO₂",Lt("no2").toFixed(1),"µg/m³"],["Harorat",Lt("temperature").toFixed(1),"°C"],["Namlik",Lt("humidity").toFixed(0),"%"]];
+ $("sum").innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]} <small>${x[2]}</small></td></tr>`).join("");
+ $("s1").textContent=all.length;$("s2").textContent=on.length;$("s3").textContent=all.length-on.length;
+ $("fault").textContent=all.filter(s=>!s.online).map(s=>s.name+": oxirgi signal "+(s.last_ts?Math.round((D.now-s.last_ts)/60)+" daq. oldin":"yoʻq")).join(" · ");
+ const top=[...on].sort((x,y)=>y.value-x.value).slice(0,3);
+ $("top3").innerHTML=top.map((s,i)=>`<div class="rank"><span>${i+1}. ${s.name}</span><b style="color:${CH[s.level]}">${s.value.toFixed(0)} µg/m³</b></div>`).join("");
+ $("pn").textContent="Mezon: PM2.5, "+(per=="now"?"hozirgi qiymat":PER[per]+" oʻrtachasi")+".";
+ $("pt").innerHTML=Object.keys(PER).map(p=>`<button class="${p==per?"on":""}" data-p="${p}">${PER[p]}</button>`).join("");
+ $("pt").querySelectorAll("button").forEach(b=>b.onclick=()=>{per=b.dataset.p;load()});
+ if(map){drawHeat();if(distL)distL.setStyle(dstyle)}
+ if(map)all.forEach((s,i)=>{if(!mk[s.device_id]){mk[s.device_id]=L.marker([s.lat,s.lon],{icon:icon(s,i)}).addTo(map).on("click",()=>pick(s.device_id));mk[s.device_id].bindTooltip(s.name)}else mk[s.device_id].setIcon(icon(s,i))});
+}
+async function load(){const r=await fetch("/api/stations?period="+per);D=await r.json();last=Date.now();drawHeat(true);render()}
+async function pick(dev){
+ sel=sel==dev?null:dev;render();
+ if(!sel){$("detC").classList.add("hide");$("aiT").textContent="AI tahlil va xulosa";$("ai").textContent="Xaritadan stansiyani tanlang.";return}
+ const s=D.stations.find(x=>x.device_id==dev);
+ $("detC").classList.remove("hide");$("detT").textContent=`${s.name} stansiyasi (${s.district}) — statistika, 7 kun`;$("det").textContent="Yuklanmoqda…";
+ $("aiT").textContent=`AI xulosa — ${s.name}`;$("ai").textContent="AI tahlil tayyorlanmoqda…";
+ try{
+  const st=await (await fetch(`/api/stations/${dev}/stats`)).json();if(sel!=dev)return;
+  const mx=Math.max(...st.hourly,1);
+  $("det").innerHTML=`<div class="kp"><div><b>${st.avg}</b><span>Oʻrtacha PM2.5, µg/m³</span></div><div><b>${st.max}</b><span>Maksimum (${fmt(st.peak_ts)})</span></div><div><b>${st.trend==null?"—":(st.trend>0?"+":"")+st.trend+"%"}</b><span>Oxirgi 24 soat va oldingi 24 soat</span></div><div><b>${st.peak_hours.map(h=>String(h).padStart(2,"0")+":00").join(", ")}</b><span>Eng yomon soatlar</span></div></div>
+  <div class="sub" style="margin-bottom:4px">Sutkaning soatlari boʻyicha oʻrtacha PM2.5 (Toshkent vaqti); belgilangani — eng yomon soatlar</div>
+  <div class="bars">${st.hourly.map((v,h)=>`<i class="${st.peak_hours.includes(h)?"pk":""}" title="${h}:00 — ${v}" style="height:${v/mx*100}%;background:${CH[lv(v)]}"></i>`).join("")}</div>
+  <div class="lab">${st.hourly.map((v,h)=>`<span>${h%3==0?h:""}</span>`).join("")}</div>`;
+  const a=await (await fetch(`/api/stations/${dev}/ai`)).json();if(sel!=dev)return;
+  const t=esc(a.text).replace(/^([A-ZʻʼŌ' ()\-]+(?:\([^)]*\))?:)$/gm,"<b>$1</b>");
+  $("ai").innerHTML=t+`<div class="sub" style="margin-top:8px"><span class="tag">${a.source=="ai"?"AI":"QOIDALAR"}</span> Sabablar tasdiqlanmagan taxminlar; amaldagi choralar mutaxassislar bilan kelishilishi kerak.</div>`;
+ }catch(e){$("det").textContent="Maʼlumotni olib boʻlmadi.";$("ai").textContent=""}
+}
+initMap();load();
+const es=new EventSource("/api/stream");es.onmessage=e=>{if(per=="now"){D=JSON.parse(e.data);last=Date.now();render()}};
+setInterval(()=>{$("upd").textContent="Oxirgi yangilanish "+Math.round((Date.now()-last)/1000)+" soniya oldin"},1000);
+</script></body></html>

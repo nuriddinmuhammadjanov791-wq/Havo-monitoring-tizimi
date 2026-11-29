@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: havo-monitoring
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEVICE_KEYS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
