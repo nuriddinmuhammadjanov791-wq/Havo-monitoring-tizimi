@@ -130,8 +130,19 @@ async def ai(dev: str, days: int = 7):
     s = c.execute("SELECT * FROM stations WHERE device_id=?", (dev,)).fetchone(); c.close()
     if not s: raise HTTPException(404, "Stansiya topilmadi")
     near = json.loads(s["meta"]).get("nearby", {}); text, src = None, "rule"
-    k = os.getenv("ANTHROPIC_API_KEY")
-    if k:
+    k, gk = os.getenv("ANTHROPIC_API_KEY"), os.getenv("GEMINI_API_KEY")
+    ctx = dict(stansiya=s["name"], tuman=s["district"], atrof=near, statistika=dict(st, hourly_pm25_soatlar_boyicha=st["hourly"]), eng_yomon_soatlar=hrs(st["peak_hours"]))
+    if gk:  # Google Gemini (bepul daraja)
+        try:
+            async with httpx.AsyncClient(timeout=40) as cl:
+                r = await cl.post(f"https://generativelanguage.googleapis.com/v1beta/models/{os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')}:generateContent",
+                                  headers={"x-goog-api-key": gk},
+                                  json={"systemInstruction": {"parts": [{"text": SYS}]},
+                                        "contents": [{"role": "user", "parts": [{"text": json.dumps(ctx, ensure_ascii=False)}]}]})
+            text, src = r.json()["candidates"][0]["content"]["parts"][0]["text"], "ai"
+        except Exception:
+            text = None
+    if not text and k:
         try:
             ctx = dict(stansiya=s["name"], tuman=s["district"], atrof=near, statistika=dict(st, hourly_pm25_soatlar_boyicha=st["hourly"]), eng_yomon_soatlar=hrs(st["peak_hours"]))
             async with httpx.AsyncClient(timeout=40) as cl:
